@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background-color: pink;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-wrapper {
+      text-align: center;
+      position: relative;
+      padding: 16px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      margin-top: 8px;
+      position: relative;
+    }
+
+    button {
+      color: black;
+      font-size: 1rem;
+      padding: 6px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #Yes {
+      background-color: green;
+      color: white;
+      animation: pulse 0.5s infinite;
+    }
+
+    #Yes:hover {
+      background-color: darkgreen;
+    }
+
+    #No {
+      background-color: red;
+      margin-left: 6px;
+      position: fixed;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* FLOATING BOX (MODAL) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .letter-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px 18px 14px;
+      max-width: 380px;
+      width: 100%;
+      max-height: 80vh;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .letter-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .letter-content {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #111827;
+      overflow-y: auto;
+    }
+
+    .letter-footer {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #9f1239;
+      font-weight: 600;
+    }
+
+    .close-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .close-btn {
+      background: #e5e7eb;
+      color: #111827;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    /* MOBILE TWEAKS */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+      }
+
+      .letter-box {
+        padding: 14px;
+      }
+
+      .letter-content {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <h1>Will you be my valentine?❤️</h1>
+    <div class="btn-row">
+      <button id="Yes">Yes!</button>
+      <button id="No">No</button>
+    </div>
+  </div>
+
+  <!-- FLOATING LETTER BOX -->
+  <div class="overlay" id="letterOverlay">
+    <div class="letter-box">
+      <div class="letter-title">Will you be my valentine? 💌</div>
+      <div class="letter-content" id="letterText">
+        Hi yanyan, <br><br>
+        Thank you for saying yes. Let's enjoy this Valentine's Day together. 🥰<br><br>
+        <br><br>
+        Please screenshot this and send it to me, para may proof talaga, may bitaw tayo e.
+      </div>
+      <div class="letter-footer">
+        From: <span id="fromName">Me, your kupal na manliligaw </span>
+      </div>
+      <div class="close-row">
+        <button class="close-btn" id="closeLetter">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("Yes");
+    const noBtn = document.getElementById("No");
+    const overlay = document.getElementById("letterOverlay");
+    const closeLetter = document.getElementById("closeLetter");
+
+    // YES → show floating letter box
+    yesBtn.addEventListener("click", function () {
+      overlay.classList.add("show");
+    });
+
+    // close button sa letter
+    closeLetter.addEventListener("click", function () {
+      overlay.classList.remove("show");
+    });
+
+    // click sa labas ng box para isara (optional, maganda sa phone/desktop)
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) {
+        overlay.classList.remove("show");
+      }
+    });
+
+    // NO button na tumatakbo palayo
+    noBtn.addEventListener("mouseenter", moveNoButton);
+
+    function moveNoButton() {
+      const b = noBtn;
+
+      let maxX = window.innerWidth - b.offsetWidth;
+      let maxY = window.innerHeight - b.offsetHeight;
+
+      if (maxX < 0) maxX = 0;
+      if (maxY < 0) maxY = 0;
+
+      const i = Math.random() * maxX;
+      const j = Math.random() * maxY;
+
+      b.style.left = i + "px";
+      b.style.top = j + "px";
+    }
+  </script>
+</body>
+
+</html>
